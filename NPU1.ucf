@@ -1,0 +1,45 @@
+# Digilent Basys 2, Spartan-3E XC3S100E-CP132
+# Oscilador principal padrao de 50 MHz no pino B8.
+NET "clk" LOC = "B8" | IOSTANDARD = LVCMOS33;
+NET "clk" TNM_NET = "clk";
+TIMESPEC "TS_clk" = PERIOD "clk" 20 ns HIGH 50%;
+
+# Chaves SW0-SW7
+NET "switches<0>" LOC = "P11" | IOSTANDARD = LVCMOS33;
+NET "switches<1>" LOC = "L3"  | IOSTANDARD = LVCMOS33;
+NET "switches<2>" LOC = "K3"  | IOSTANDARD = LVCMOS33;
+NET "switches<3>" LOC = "B4"  | IOSTANDARD = LVCMOS33;
+NET "switches<4>" LOC = "G3"  | IOSTANDARD = LVCMOS33;
+NET "switches<5>" LOC = "F3"  | IOSTANDARD = LVCMOS33;
+NET "switches<6>" LOC = "E2"  | IOSTANDARD = LVCMOS33;
+NET "switches<7>" LOC = "N3"  | IOSTANDARD = LVCMOS33;
+
+# Botoes BTN3 para acumular e BTN1 para zerar
+NET "btn_start" LOC = "A7"  | IOSTANDARD = LVCMOS33;
+NET "btn_reset" LOC = "C11" | IOSTANDARD = LVCMOS33;
+
+# LEDs LD0-LD7 mostram os bits menos significativos do acumulador
+NET "leds<0>" LOC = "M5"  | IOSTANDARD = LVCMOS33;
+NET "leds<1>" LOC = "M11" | IOSTANDARD = LVCMOS33;
+NET "leds<2>" LOC = "P7"  | IOSTANDARD = LVCMOS33;
+NET "leds<3>" LOC = "P6"  | IOSTANDARD = LVCMOS33;
+NET "leds<4>" LOC = "N5"  | IOSTANDARD = LVCMOS33;
+NET "leds<5>" LOC = "N4"  | IOSTANDARD = LVCMOS33;
+NET "leds<6>" LOC = "P4"  | IOSTANDARD = LVCMOS33;
+NET "leds<7>" LOC = "G1"  | IOSTANDARD = LVCMOS33;
+
+# Display de sete segmentos, ativo em nivel baixo
+NET "seg<7>" LOC = "L14" | IOSTANDARD = LVCMOS33;
+NET "seg<6>" LOC = "H12" | IOSTANDARD = LVCMOS33;
+NET "seg<5>" LOC = "N14" | IOSTANDARD = LVCMOS33;
+NET "seg<4>" LOC = "N11" | IOSTANDARD = LVCMOS33;
+NET "seg<3>" LOC = "P12" | IOSTANDARD = LVCMOS33;
+NET "seg<2>" LOC = "L13" | IOSTANDARD = LVCMOS33;
+NET "seg<1>" LOC = "M12" | IOSTANDARD = LVCMOS33;
+NET "seg<0>" LOC = "N13" | IOSTANDARD = LVCMOS33;
+
+# Anodos do display, ativos em nivel baixo
+NET "an<0>" LOC = "F12" | IOSTANDARD = LVCMOS33;
+NET "an<1>" LOC = "J12" | IOSTANDARD = LVCMOS33;
+NET "an<2>" LOC = "M13" | IOSTANDARD = LVCMOS33;
+NET "an<3>" LOC = "K14" | IOSTANDARD = LVCMOS33;

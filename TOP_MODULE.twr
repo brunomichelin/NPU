@@ -1,0 +1,616 @@
+--------------------------------------------------------------------------------
+Release 14.7 Trace  (lin64)
+Copyright (c) 1995-2013 Xilinx, Inc.  All rights reserved.
+
+/opt/Xilinx/14.7/ISE_DS/ISE/bin/lin64/unwrapped/trce -intstyle ise -v 3 -s 4 -n
+3 -fastpaths -xml TOP_MODULE.twx TOP_MODULE.ncd -o TOP_MODULE.twr
+TOP_MODULE.pcf -ucf NPU1.ucf
+
+Design file:              TOP_MODULE.ncd
+Physical constraint file: TOP_MODULE.pcf
+Device,package,speed:     xc3s100e,cp132,-4 (PRODUCTION 1.27 2013-10-13)
+Report level:             verbose report
+
+Environment Variable      Effect 
+--------------------      ------ 
+NONE                      No environment variables were set
+--------------------------------------------------------------------------------
+
+INFO:Timing:3412 - To improve timing, see the Timing Closure User Guide (UG612).
+INFO:Timing:2752 - To get complete path coverage, use the unconstrained paths 
+   option. All paths that are not constrained will be reported in the 
+   unconstrained paths section(s) of the report.
+INFO:Timing:3339 - The clock-to-out numbers in this timing report are based on 
+   a 50 Ohm transmission line loading model.  For the details of this model, 
+   and for more information on accounting for different loading conditions, 
+   please see the device datasheet.
+INFO:Timing:3390 - This architecture does not support a default System Jitter 
+   value, please add SYSTEM_JITTER constraint to the UCF to modify the Clock 
+   Uncertainty calculation.
+INFO:Timing:3389 - This architecture does not support 'Discrete Jitter' and 
+   'Phase Error' calculations, these terms will be zero in the Clock 
+   Uncertainty calculation.  Please make appropriate modification to 
+   SYSTEM_JITTER to account for the unsupported Discrete Jitter and Phase 
+   Error.
+
+================================================================================
+Timing constraint: TS_clk = PERIOD TIMEGRP "clk" 20 ns HIGH 50%;
+For more information, see Period Analysis in the Timing Closure User Guide (UG612).
+
+ 2341 paths analyzed, 239 endpoints analyzed, 0 failing endpoints
+ 0 timing errors detected. (0 setup errors, 0 hold errors, 0 component switching limit errors)
+ Minimum period is   7.968ns.
+--------------------------------------------------------------------------------
+
+Paths for end point start_debounce_count_12 (SLICE_X27Y38.SR), 26 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     12.032ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_0 (FF)
+  Destination:          start_debounce_count_12 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.968ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_0 to start_debounce_count_12
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y32.XQ      Tcko                  0.591   start_debounce_count<0>
+                                                       start_debounce_count_0
+    SLICE_X29Y35.F3      net (fanout=2)        1.226   start_debounce_count<0>
+    SLICE_X29Y35.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<2>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y38.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y38.CLK     Tsrck                 0.910   start_debounce_count<12>
+                                                       start_debounce_count_12
+    -------------------------------------------------  ---------------------------
+    Total                                      7.968ns (3.839ns logic, 4.129ns route)
+                                                       (48.2% logic, 51.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     12.371ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_9 (FF)
+  Destination:          start_debounce_count_12 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.629ns (Levels of Logic = 4)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_9 to start_debounce_count_12
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y36.YQ      Tcko                  0.587   start_debounce_count<8>
+                                                       start_debounce_count_9
+    SLICE_X29Y37.F1      net (fanout=2)        1.127   start_debounce_count<9>
+    SLICE_X29Y37.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y38.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y38.CLK     Tsrck                 0.910   start_debounce_count<12>
+                                                       start_debounce_count_12
+    -------------------------------------------------  ---------------------------
+    Total                                      7.629ns (3.599ns logic, 4.030ns route)
+                                                       (47.2% logic, 52.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     12.400ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_2 (FF)
+  Destination:          start_debounce_count_12 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.600ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_2 to start_debounce_count_12
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y33.XQ      Tcko                  0.591   start_debounce_count<2>
+                                                       start_debounce_count_2
+    SLICE_X29Y35.F1      net (fanout=2)        0.858   start_debounce_count<2>
+    SLICE_X29Y35.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<2>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y38.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y38.CLK     Tsrck                 0.910   start_debounce_count<12>
+                                                       start_debounce_count_12
+    -------------------------------------------------  ---------------------------
+    Total                                      7.600ns (3.839ns logic, 3.761ns route)
+                                                       (50.5% logic, 49.5% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point start_debounce_count_13 (SLICE_X27Y38.SR), 26 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     12.032ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_0 (FF)
+  Destination:          start_debounce_count_13 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.968ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_0 to start_debounce_count_13
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y32.XQ      Tcko                  0.591   start_debounce_count<0>
+                                                       start_debounce_count_0
+    SLICE_X29Y35.F3      net (fanout=2)        1.226   start_debounce_count<0>
+    SLICE_X29Y35.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<2>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y38.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y38.CLK     Tsrck                 0.910   start_debounce_count<12>
+                                                       start_debounce_count_13
+    -------------------------------------------------  ---------------------------
+    Total                                      7.968ns (3.839ns logic, 4.129ns route)
+                                                       (48.2% logic, 51.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     12.371ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_9 (FF)
+  Destination:          start_debounce_count_13 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.629ns (Levels of Logic = 4)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_9 to start_debounce_count_13
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y36.YQ      Tcko                  0.587   start_debounce_count<8>
+                                                       start_debounce_count_9
+    SLICE_X29Y37.F1      net (fanout=2)        1.127   start_debounce_count<9>
+    SLICE_X29Y37.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y38.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y38.CLK     Tsrck                 0.910   start_debounce_count<12>
+                                                       start_debounce_count_13
+    -------------------------------------------------  ---------------------------
+    Total                                      7.629ns (3.599ns logic, 4.030ns route)
+                                                       (47.2% logic, 52.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     12.400ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_2 (FF)
+  Destination:          start_debounce_count_13 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.600ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_2 to start_debounce_count_13
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y33.XQ      Tcko                  0.591   start_debounce_count<2>
+                                                       start_debounce_count_2
+    SLICE_X29Y35.F1      net (fanout=2)        0.858   start_debounce_count<2>
+    SLICE_X29Y35.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<2>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y38.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y38.CLK     Tsrck                 0.910   start_debounce_count<12>
+                                                       start_debounce_count_13
+    -------------------------------------------------  ---------------------------
+    Total                                      7.600ns (3.839ns logic, 3.761ns route)
+                                                       (50.5% logic, 49.5% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point start_debounce_count_14 (SLICE_X27Y39.SR), 26 paths
+--------------------------------------------------------------------------------
+Slack (setup path):     12.032ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_0 (FF)
+  Destination:          start_debounce_count_14 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.968ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_0 to start_debounce_count_14
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y32.XQ      Tcko                  0.591   start_debounce_count<0>
+                                                       start_debounce_count_0
+    SLICE_X29Y35.F3      net (fanout=2)        1.226   start_debounce_count<0>
+    SLICE_X29Y35.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<2>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y39.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y39.CLK     Tsrck                 0.910   start_debounce_count<14>
+                                                       start_debounce_count_14
+    -------------------------------------------------  ---------------------------
+    Total                                      7.968ns (3.839ns logic, 4.129ns route)
+                                                       (48.2% logic, 51.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     12.371ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_9 (FF)
+  Destination:          start_debounce_count_14 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.629ns (Levels of Logic = 4)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_9 to start_debounce_count_14
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y36.YQ      Tcko                  0.587   start_debounce_count<8>
+                                                       start_debounce_count_9
+    SLICE_X29Y37.F1      net (fanout=2)        1.127   start_debounce_count<9>
+    SLICE_X29Y37.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y39.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y39.CLK     Tsrck                 0.910   start_debounce_count<14>
+                                                       start_debounce_count_14
+    -------------------------------------------------  ---------------------------
+    Total                                      7.629ns (3.599ns logic, 4.030ns route)
+                                                       (47.2% logic, 52.8% route)
+
+--------------------------------------------------------------------------------
+Slack (setup path):     12.400ns (requirement - (data path - clock path skew + uncertainty))
+  Source:               start_debounce_count_2 (FF)
+  Destination:          start_debounce_count_14 (FF)
+  Requirement:          20.000ns
+  Data Path Delay:      7.600ns (Levels of Logic = 6)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 0.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Maximum Data Path: start_debounce_count_2 to start_debounce_count_14
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X27Y33.XQ      Tcko                  0.591   start_debounce_count<2>
+                                                       start_debounce_count_2
+    SLICE_X29Y35.F1      net (fanout=2)        0.858   start_debounce_count<2>
+    SLICE_X29Y35.COUT    Topcyf                1.162   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_lut<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<0>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<1>
+    SLICE_X29Y36.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<2>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<3>
+    SLICE_X29Y37.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<4>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<5>
+    SLICE_X29Y38.COUT    Tbyp                  0.118   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<6>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.CIN     net (fanout=1)        0.000   Mcompar_start_debounce_count_cmp_ge0000_cy<7>
+    SLICE_X29Y39.COUT    Tbyp                  0.118   start_debounce_count_cmp_ge0000
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<8>
+                                                       Mcompar_start_debounce_count_cmp_ge0000_cy<9>
+    SLICE_X23Y34.F1      net (fanout=2)        1.225   start_debounce_count_cmp_ge0000
+    SLICE_X23Y34.X       Tilo                  0.704   start_debounce_count_or0000
+                                                       start_debounce_count_or00001
+    SLICE_X27Y39.SR      net (fanout=12)       1.678   start_debounce_count_or0000
+    SLICE_X27Y39.CLK     Tsrck                 0.910   start_debounce_count<14>
+                                                       start_debounce_count_14
+    -------------------------------------------------  ---------------------------
+    Total                                      7.600ns (3.839ns logic, 3.761ns route)
+                                                       (50.5% logic, 49.5% route)
+
+--------------------------------------------------------------------------------
+
+Hold Paths: TS_clk = PERIOD TIMEGRP "clk" 20 ns HIGH 50%;
+--------------------------------------------------------------------------------
+
+Paths for end point result_valid (SLICE_X18Y26.CE), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      1.067ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               start_pulse (FF)
+  Destination:          result_valid (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      1.070ns (Levels of Logic = 0)
+  Clock Path Skew:      0.003ns (0.025 - 0.022)
+  Source Clock:         clk_BUFGP rising at 20.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: start_pulse to result_valid
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X21Y26.YQ      Tcko                  0.470   start_pulse
+                                                       start_pulse
+    SLICE_X18Y26.CE      net (fanout=2)        0.531   start_pulse
+    SLICE_X18Y26.CLK     Tckce       (-Th)    -0.069   result_valid
+                                                       result_valid
+    -------------------------------------------------  ---------------------------
+    Total                                      1.070ns (0.539ns logic, 0.531ns route)
+                                                       (50.4% logic, 49.6% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point button_debounced_1 (SLICE_X22Y32.BY), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      1.253ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               button_sync_1 (FF)
+  Destination:          button_debounced_1 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      1.249ns (Levels of Logic = 0)
+  Clock Path Skew:      -0.004ns (0.004 - 0.008)
+  Source Clock:         clk_BUFGP rising at 20.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: button_sync_1 to button_debounced_1
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X22Y35.XQ      Tcko                  0.474   button_sync<1>
+                                                       button_sync_1
+    SLICE_X22Y32.BY      net (fanout=3)        0.623   button_sync<1>
+    SLICE_X22Y32.CLK     Tckdi       (-Th)    -0.152   button_debounced<1>
+                                                       button_debounced_1
+    -------------------------------------------------  ---------------------------
+    Total                                      1.249ns (0.626ns logic, 0.623ns route)
+                                                       (50.1% logic, 49.9% route)
+
+--------------------------------------------------------------------------------
+
+Paths for end point button_debounced_0 (SLICE_X22Y34.BY), 1 path
+--------------------------------------------------------------------------------
+Slack (hold path):      1.364ns (requirement - (clock path skew + uncertainty - data path))
+  Source:               button_sync_0 (FF)
+  Destination:          button_debounced_0 (FF)
+  Requirement:          0.000ns
+  Data Path Delay:      1.364ns (Levels of Logic = 0)
+  Clock Path Skew:      0.000ns
+  Source Clock:         clk_BUFGP rising at 20.000ns
+  Destination Clock:    clk_BUFGP rising at 20.000ns
+  Clock Uncertainty:    0.000ns
+
+  Minimum Data Path: button_sync_0 to button_debounced_0
+    Location             Delay type         Delay(ns)  Physical Resource
+                                                       Logical Resource(s)
+    -------------------------------------------------  -------------------
+    SLICE_X22Y35.YQ      Tcko                  0.522   button_sync<1>
+                                                       button_sync_0
+    SLICE_X22Y34.BY      net (fanout=3)        0.690   button_sync<0>
+    SLICE_X22Y34.CLK     Tckdi       (-Th)    -0.152   button_debounced<0>
+                                                       button_debounced_0
+    -------------------------------------------------  ---------------------------
+    Total                                      1.364ns (0.674ns logic, 0.690ns route)
+                                                       (49.4% logic, 50.6% route)
+
+--------------------------------------------------------------------------------
+
+Component Switching Limit Checks: TS_clk = PERIOD TIMEGRP "clk" 20 ns HIGH 50%;
+--------------------------------------------------------------------------------
+Slack: 17.986ns (period - (min low pulse limit / (low pulse / period)))
+  Period: 20.000ns
+  Low pulse: 10.000ns
+  Low pulse limit: 1.007ns (Twpl)
+  Physical resource: button_sync<1>/CLK
+  Logical resource: Mshreg_button_sync_1/SRL16E/WS
+  Location pin: SLICE_X22Y35.CLK
+  Clock network: clk_BUFGP
+--------------------------------------------------------------------------------
+Slack: 17.986ns (period - (min high pulse limit / (high pulse / period)))
+  Period: 20.000ns
+  High pulse: 10.000ns
+  High pulse limit: 1.007ns (Twph)
+  Physical resource: button_sync<1>/CLK
+  Logical resource: Mshreg_button_sync_1/SRL16E/WS
+  Location pin: SLICE_X22Y35.CLK
+  Clock network: clk_BUFGP
+--------------------------------------------------------------------------------
+Slack: 17.986ns (period - min period limit)
+  Period: 20.000ns
+  Min period limit: 2.014ns (496.524MHz) (Tcp)
+  Physical resource: button_sync<1>/CLK
+  Logical resource: Mshreg_button_sync_1/SRL16E/WS
+  Location pin: SLICE_X22Y35.CLK
+  Clock network: clk_BUFGP
+--------------------------------------------------------------------------------
+
+
+All constraints were met.
+
+
+Data Sheet report:
+-----------------
+All values displayed in nanoseconds (ns)
+
+Clock to Setup on destination clock clk
+---------------+---------+---------+---------+---------+
+               | Src:Rise| Src:Fall| Src:Rise| Src:Fall|
+Source Clock   |Dest:Rise|Dest:Rise|Dest:Fall|Dest:Fall|
+---------------+---------+---------+---------+---------+
+clk            |    7.968|         |         |         |
+---------------+---------+---------+---------+---------+
+
+
+Timing summary:
+---------------
+
+Timing errors: 0  Score: 0  (Setup/Max: 0, Hold: 0)
+
+Constraints cover 2341 paths, 0 nets, and 272 connections
+
+Design statistics:
+   Minimum period:   7.968ns{1}   (Maximum frequency: 125.502MHz)
+
+
+------------------------------------Footnotes-----------------------------------
+1)  The minimum period statistic assumes all single cycle delays.
+
+Analysis completed Wed Nov 25 03:15:36 2026 
+--------------------------------------------------------------------------------
+
+Trace Settings:
+-------------------------
+Trace Settings 
+
+Peak Memory Usage: 351 MB
+
+
+

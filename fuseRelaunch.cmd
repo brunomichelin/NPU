@@ -1,0 +1,1 @@
+-intstyle "ise" -incremental -lib "unisims_ver" -lib "unimacro_ver" -lib "xilinxcorelib_ver" -o "/home/ise/Workspace_ISE/NPU1/NPU_tb_isim_beh.exe" -prj "/home/ise/Workspace_ISE/NPU1/NPU_tb_beh.prj" "NPU_tb" "work.glbl" 
